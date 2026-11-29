@@ -13,7 +13,7 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <jar.owner>Robbie Tambunting</jar.owner>
+    <jar.owner>Robbie_Tambunting</jar.owner>
     <jackson.version>2.17.2</jackson.version>
     <junit.version>5.10.3</junit.version>
   </properties>
