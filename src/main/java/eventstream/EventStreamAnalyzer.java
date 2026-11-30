@@ -2,7 +2,6 @@ package eventstream;
 
 import java.io.IOException;
 import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -10,9 +9,6 @@ import java.util.List;
 
 /** Command line entry point: --file events.txt [--outdir results/]. */
 public class EventStreamAnalyzer {
-
-    private static final List<String> OUTPUT_FILES =
-            List.of("sensors.json", "devices.json", "access.json");
 
     public static void main(String[] args) {
         int code = run(args, System.err);
@@ -55,13 +51,11 @@ public class EventStreamAnalyzer {
         }
 
         try {
-            Path out = Paths.get(outdir);
-            Files.createDirectories(out);
-            for (String name : OUTPUT_FILES) {
-                Files.writeString(out.resolve(name), "{}", StandardCharsets.UTF_8);
-            }
+            AnalyzerPipeline pipeline = new AnalyzerPipeline(
+                    new KeyValueParser(), HandlerRegistry.defaultRegistry(), List.of(new JsonWriter()));
+            pipeline.run(input, Paths.get(outdir));
         } catch (IOException | RuntimeException e) {
-            err.println("Error: could not write output to " + outdir + ": " + e.getMessage());
+            err.println("Error: could not process " + file + " into " + outdir + ": " + e.getMessage());
             return 1;
         }
         return 0;
