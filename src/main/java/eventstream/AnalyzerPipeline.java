@@ -34,7 +34,14 @@ public final class AnalyzerPipeline {
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(Files.newInputStream(input), StandardCharsets.UTF_8))) {
             String line;
+            boolean first = true;
             while ((line = reader.readLine()) != null) {
+                if (first) {
+                    first = false;
+                    if (!line.isEmpty() && line.charAt(0) == '\uFEFF') {
+                        line = line.substring(1);
+                    }
+                }
                 classifier.route(parser.parse(line));
             }
         }
